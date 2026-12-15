@@ -1,6 +1,6 @@
 use std::path::Path;
 use anyhow::{self, Context};
-use day_02::get_traveled_distance;
+use day_02::{traveled_distance, traveled_distance_rearranged};
 use xmas::display_result;
 
 fn main() -> anyhow::Result<()> {
@@ -18,7 +18,7 @@ fn main() -> anyhow::Result<()> {
 fn part_1(input: &str) -> anyhow::Result<()> {
     println!("Part 1:");
 
-    let result = get_traveled_distance(input);
+    let result = traveled_distance(input);
     display_result(&result);
     Ok(())
 }
@@ -26,5 +26,7 @@ fn part_1(input: &str) -> anyhow::Result<()> {
 fn part_2(input: &str) -> anyhow::Result<()> {
     println!("Part 2:");
 
+    let result = traveled_distance_rearranged(input);
+    display_result(&result);
     Ok(())
 }

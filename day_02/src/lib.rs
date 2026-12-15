@@ -1,10 +1,10 @@
 
-pub fn get_traveled_distance(program: &str) -> u32 {
+pub fn traveled_distance(program: &str) -> u32 {
     const MAX: u32 = 6;
     let mut cur = 0;
 
     for char in program.trim().chars() {
-        let previous = cur;
+        // let previous = cur;
 
         let local_cur = cur % MAX;
         let local_next = match char {
@@ -24,10 +24,27 @@ pub fn get_traveled_distance(program: &str) -> u32 {
         };
         cur += distance;
 
-        println!("{} traveled to: {} ({} distance)", char, cur, cur.abs_diff(previous));
+        // println!("{} traveled to: {} ({} distance)", char, cur, cur.abs_diff(previous));
     }
 
     cur
+}
+
+pub fn traveled_distance_rearranged(program: &str) -> u32 {
+    let mut list = program.trim().chars().collect::<Vec<_>>();
+    list.sort_by_key(|char| match char {
+        'r' => -10000,
+        'o' => -1,
+        'y' => -2,
+        'g' => -3,
+        'b' => -4,
+        'v' => -5,
+        _ => unreachable!()
+    });
+
+    let rearranged: String = list.iter().collect();
+    // println!("{}", rearranged);
+    traveled_distance(&rearranged)
 }
 
 #[cfg(test)]
@@ -35,7 +52,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn part_1test_case_1() {
-        assert_eq!(get_traveled_distance("obbvb"), 16);
+    fn part_1_test_case_1() {
+        assert_eq!(traveled_distance("obbvb"), 16);
+    }
+
+    #[test]
+    fn part_2_test_case_1() {
+        assert_eq!(traveled_distance_rearranged("rybryb"), 32);
     }
 }
