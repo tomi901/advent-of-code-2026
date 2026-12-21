@@ -8,6 +8,7 @@
       <sourceFolder url="file://$MODULE_DIR$/xmas/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/day_02/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/day_03/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/day_04/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/target" />
     </content>
     <orderEntry type="inheritedJdk" />
