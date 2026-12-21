@@ -17,10 +17,10 @@ fn main() -> anyhow::Result<()> {
 
 fn part_1(input: &str) -> anyhow::Result<()> {
     println!("Part 1:");
-    
+
     let result: usize = input
         .lines()
-        .map(find_instruction_len)
+        .map(|l| find_instruction_len(l, 32).unwrap_or(0))
         .sum();
 
     display_result(&result);
@@ -29,6 +29,13 @@ fn part_1(input: &str) -> anyhow::Result<()> {
 
 fn part_2(input: &str) -> anyhow::Result<()> {
     println!("Part 2:");
+    
+    let no_new_lines = input
+        .lines()
+        .collect::<String>();
+    let result = find_instruction_len(&no_new_lines, 1_000_000)
+        .expect("None found, limit exceeded");
 
+    display_result(&result);
     Ok(())
 }
